@@ -19,10 +19,9 @@ Este proyecto configura un entorno de desarrollo para aplicaciones EFL (Enlighte
 2. **Permitir conexiones desde Docker**:
 
    - Abre XQuartz desde Applications > Utilities > XQuartz (debe aparecer en la barra de menú)
-   - Abre una terminal en macOS y ejecuta: `xhost +local:docker`
-   - Si `xhost` no se encuentra, usa: `/opt/X11/bin/xhost +local:docker`
+   - El script `run.sh` configura automáticamente `xhost` para permitir conexiones desde la IP del contenedor (192.168.1.250)
+   - Si hay problemas, puedes ejecutarlo manualmente: `xhost +192.168.1.250`
    - Si obtienes "unable to open display", verifica que XQuartz esté completamente abierto y ejecutándose
-   - Esto permite que el contenedor Docker acceda al servidor X11
 
 3. **Construir la imagen Docker**:
    - En la raíz del proyecto, ejecuta: `docker-compose build`
@@ -42,6 +41,7 @@ Este proyecto configura un entorno de desarrollo para aplicaciones EFL (Enlighte
 
 3. **Ejecutar la aplicación**:
    - Ejecuta: `./run.sh`
+   - El script configura automáticamente X11 y lanza la aplicación
    - La ventana gráfica aparecerá en tu Mac a través de XQuartz
 
 ## Estructura del Proyecto
@@ -68,5 +68,6 @@ El contenedor incluye todas las librerías EFL necesarias, por lo que puedes usa
 ## Notas
 
 - Asegúrate de que XQuartz esté ejecutándose antes de intentar ejecutar aplicaciones gráficas
-- Si hay problemas con X11, verifica que `xhost +local:docker` se haya ejecutado y que XQuartz permita conexiones de red
+- El script `run.sh` configura automáticamente `xhost` para permitir conexiones desde el contenedor
+- Si hay problemas con X11, verifica que XQuartz permita conexiones de red en Preferences > Security
 - El contenedor usa Debian como base, por lo que el comportamiento es idéntico a un sistema Linux real
