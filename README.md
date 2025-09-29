@@ -31,16 +31,19 @@ Este proyecto configura un entorno de desarrollo para aplicaciones EFL (Enlighte
 
 1. **Editar el código**:
 
-   - Edita los archivos en `src/` usando VS Code u otro editor en macOS
+   - Edita los archivos en `src/<app>/` usando VS Code u otro editor en macOS
+   - Cada aplicación tiene su propio directorio bajo `src/`
    - Los cambios se reflejan automáticamente en el contenedor vía el volumen montado
 
 2. **Compilar la aplicación**:
 
-   - Ejecuta: `./build.sh`
+   - Ejecuta: `./build.sh <app>` (ej: `./build.sh helloworld`)
+   - Si no se especifica app, usa `helloworld` por defecto
    - Esto compila la app usando Meson y Ninja dentro del contenedor
 
 3. **Ejecutar la aplicación**:
-   - Ejecuta: `./run.sh`
+   - Ejecuta: `./run.sh <app>` (ej: `./run.sh helloworld`)
+   - Si no se especifica app, usa `helloworld` por defecto
    - El script configura automáticamente X11 y lanza la aplicación
    - La ventana gráfica aparecerá en tu Mac a través de XQuartz
 
@@ -48,20 +51,21 @@ Este proyecto configura un entorno de desarrollo para aplicaciones EFL (Enlighte
 
 - `Dockerfile`: Define la imagen base con Debian, EFL y herramientas de build
 - `docker-compose.yml`: Configura el contenedor, volúmenes y variables de entorno para X11
-- `src/main.c`: Código fuente de la aplicación de ejemplo (Hello World)
-- `meson.build`: Configuración de build para Meson
-- `build.sh`: Script para compilar la aplicación
-- `run.sh`: Script para ejecutar la aplicación
+- `src/<app>/main.c`: Código fuente de cada aplicación
+- `src/<app>/meson.build`: Configuración de build para cada app
+- `build.sh`: Script para compilar una aplicación específica
+- `run.sh`: Script para ejecutar una aplicación específica
+- `.vscode/`: Configuración de VSCode para desarrollo local
 - `README.md`: Esta documentación
 
 ## Desarrollo
 
 Para desarrollar tu propia aplicación EFL:
 
-- Modifica `src/main.c` o agrega más archivos fuente
-- Actualiza `meson.build` si es necesario
-- Ejecuta `./build.sh` para compilar
-- Ejecuta `./run.sh` para probar
+- Crea un nuevo directorio bajo `src/`, ej: `src/miapp/`
+- Agrega `main.c` y `meson.build` en ese directorio
+- Ejecuta `./build.sh miapp` para compilar
+- Ejecuta `./run.sh miapp` para probar
 
 El contenedor incluye todas las librerías EFL necesarias, por lo que puedes usar cualquier funcionalidad de EFL en tu código.
 

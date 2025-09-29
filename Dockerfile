@@ -9,6 +9,7 @@ RUN apt-get update && apt-get install -y \
     pkg-config \
     libefl-all-dev \
     x11-apps \
+    git \
     && rm -rf /var/lib/apt/lists/*
 
 # Establecer directorio de trabajo

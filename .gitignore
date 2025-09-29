@@ -1,1 +1,4 @@
 build/
+.vscode/
+src/ephoto/
+src/*/build/
