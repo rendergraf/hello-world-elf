@@ -7,7 +7,8 @@ deps = [
     depnls
 ]
 executable('e-settings', [
-    'e-settings.c'
+    'e-settings.c',
+    '../modules/themes/e_mod_main.c'
   ],
   include_directories: inc,
   dependencies       : deps,
