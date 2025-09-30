@@ -34,17 +34,17 @@ int main(int argc, char *argv[])
     evas_object_size_hint_weight_set(hbox, EVAS_HINT_EXPAND, EVAS_HINT_EXPAND);
     evas_object_size_hint_align_set(hbox, EVAS_HINT_FILL, EVAS_HINT_FILL);
 
-    // Crear content primero
-    Evas_Object *content = _create_content(hbox);
-    elm_box_pack_end(hbox, content);
-    evas_object_show(content);
-
-    // Crear aside y pasarle el content y win
+    // Crear aside primero (izquierda)
     Evas_Object *aside = _create_aside(hbox);
+    elm_box_pack_start(hbox, aside);
+    evas_object_show(aside);
+
+    // Crear content (derecha)
+    Evas_Object *content = _create_content(hbox);
     evas_object_data_set(aside, "navi", content);
     evas_object_data_set(aside, "win", win);
-    elm_box_pack_end(hbox, aside);
-    evas_object_show(aside);
+    elm_box_pack_end(hbox, content);
+    evas_object_show(content);
 
     evas_object_show(hbox);
     evas_object_show(win);
